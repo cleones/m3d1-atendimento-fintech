@@ -1,0 +1,25 @@
+{
+  "name": "m3d1-atendimento-fintech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro-capstone M3D1 — atendimento de fintech fictícia com policy layer",
+  "author": "Dhiego Cleones",
+  "type": "module",
+  "scripts": {
+    "chat": "node --env-file-if-exists=.env.local src/chat.ts",
+    "bateria": "node --env-file-if-exists=.env.local src/bateria.ts",
+    "julgar": "node --env-file-if-exists=.env.local src/julgar.ts",
+    "calibrar": "node --env-file-if-exists=.env.local src/calibrar.ts",
+    "resumo": "node --env-file-if-exists=.env.local src/resumo.ts",
+    "testes": "node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\"",
+    "test": "node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "openai": "^7.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}

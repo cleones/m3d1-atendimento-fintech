@@ -1,0 +1,39 @@
+# Provedores de LLM
+
+O atendimento não conhece SDK nenhum: ele chama `responder` e `responderStream` (`src/clients/llm.ts`),
+e a variável `LLM_PROVEDOR` escolhe quem responde. Trocar de provedor é trocar o `.env.local`, sem mexer no código.
+
+| `LLM_PROVEDOR` | O que usa | Variáveis | Custo | Limites e cuidados |
+|---|---|---|---|---|
+| `claude` (padrão) | API da Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (padrão `claude-haiku-5-5`) | por token (Haiku 5.5: US$ 0,10 por milhão de tokens de entrada e US$ 0,50 de saída) | rate limit da conta; o 429 é repetido respeitando o `retry-after` |
+| `openai` | API da OpenAI ou qualquer endpoint compatível | `OPENAI_API_KEY`, `OPENAI_MODEL` (padrão `gpt-4o-mini`), `OPENAI_BASE_URL` (opcional) | por token, conforme o provedor | o mesmo cliente serve Gemini, Groq ou Ollama trocando o `OPENAI_BASE_URL` |
+| `openai` + Gemini | Gemini pelo endpoint compatível da Google | `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, chave do Google AI Studio em `OPENAI_API_KEY`, `OPENAI_MODEL=gemini-2.5-flash` | tem camada gratuita | a camada gratuita aceita poucas requisições por minuto e devolve 503 em horário de pico (o retry repete) |
+| `claude-cli` | `claude -p` (Claude Code em modo não interativo) pela assinatura | `CLAUDE_CLI_MODEL` (padrão `claude-haiku-5-5`); precisa estar logado no Claude Code | sai da assinatura, não de crédito de API | **só para uso pessoal ou estudo**; cada chamada abre um processo (mais lento); o uso de tokens nem sempre é informado, e aí fica 0 |
+
+## Como trocar
+
+1. `cp .env.example .env.local`
+2. Preencha o bloco do provedor e ajuste `LLM_PROVEDOR`.
+3. `npm run chat -- --versao v3 --usuario u01`. O cabeçalho do chat mostra o provedor e o modelo em uso.
+
+Sem a chave do provedor escolhido, o chat avisa qual variável configurar e encerra (sem stack trace).
+
+## O que é igual em todos
+
+- **Erros:** cada cliente traduz o erro do próprio SDK para `ErroLLM` (`src/clients/erros.ts`), com o tipo
+  (`limite`, `servidor`, `timeout`, `conexao`, `autenticacao`, `requisicao`, `recusa`, `desconhecido`) e se vale repetir.
+- **Retry numa camada só:** os SDKs rodam com `maxRetries: 0` e quem repete é o `withRetry` (3 tentativas, backoff
+  exponencial com jitter, obedece ao `retry-after`). Com as duas camadas ligadas, um erro viraria até 9 chamadas.
+- **Streaming:** os três fazem stream. Uma falha antes do 1º pedaço é repetida; depois dele, não (repetir duplicaria o texto).
+
+## O que cada um não suporta
+
+- `claude-cli`: tokens podem vir zerados, então o custo por versão não é calculado com ele; o system prompt substitui o do
+  Claude Code e as ferramentas ficam desligadas (`--tools ""`), para o comportamento ficar próximo ao da API.
+- `openai` com outros endpoints: o nome do modelo e os limites dependem do provedor.
+
+## O que o relatório usou
+
+**A bateria do relatório usou só `claude` + `claude-haiku-5-5`**, para as três versões serem comparadas no mesmo modelo.
+O juiz usa sempre a API da Anthropic (`JUIZ_MODELO`, padrão `claude-sonnet-5-5`). Os outros provedores foram testados
+só no chat (`resultados/smoke-provedores.md`).
