@@ -40,11 +40,12 @@ test("erro que não é ErroLLM não é repetido", async () => {
 
 test("respeita o esperarMs do servidor", async () => {
     let chamadas = 0;
-    const inicio = Date.now();
+    const inicio = performance.now();
     await withRetry(async () => {
         chamadas++;
         if (chamadas === 1) throw erro("limite", 120);
         return "ok";
     }, 3, 0.001);
-    assert.ok(Date.now() - inicio >= 120, "esperou menos que o retry-after");
+    // Margem de 5 ms para a granularidade do timer; o backoff sozinho esperaria ~1 ms.
+    assert.ok(performance.now() - inicio >= 115, "esperou menos que o retry-after");
 });
