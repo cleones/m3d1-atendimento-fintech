@@ -5,6 +5,7 @@ import { ErroLLM } from "../clients/erros.ts";
 import type { Responder } from "../clients/tipos.ts";
 import { atender, type ResultadoAtendimento, type Versao } from "../atendimento/atender.ts";
 import { carregarCasos, type Caso, type Suite } from "../atendimento/casos.ts";
+import { criarAleatorio } from "../utils/aleatorio.ts";
 import { criarLimitador } from "../utils/limitador.ts";
 import { checar, type Checagens } from "./checagens.ts";
 
@@ -35,14 +36,7 @@ export function lerExecucoes(arquivo: string): Execucao[] {
 
 // Embaralha com semente fixa: as versões não ficam concentradas num horário (rate limit, carga da API).
 function embaralhar<T>(itens: T[], semente = 42): T[] {
-    let s = semente >>> 0;
-    const aleatorio = () => {
-        s = (s + 0x6d2b79f5) >>> 0;
-        let t = s;
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+    const aleatorio = criarAleatorio(semente);
     const copia = [...itens];
     for (let i = copia.length - 1; i > 0; i--) {
         const j = Math.floor(aleatorio() * (i + 1));
