@@ -1,0 +1,32 @@
+{
+  "id": "u02",
+  "nome": "Roberto Lima",
+  "cpf_final": "***.***.***-07",
+  "idade": 45,
+  "conta": {
+    "status": "ativa",
+    "saldo": "R$ 812,55",
+    "chave_pix": "celular"
+  },
+  "cartao": {
+    "status": "ativo",
+    "limite_total": "R$ 2.500,00",
+    "limite_disponivel": "R$ 140,00",
+    "fatura_atual": "R$ 2.360,00",
+    "vencimento": 5
+  },
+  "investimentos": {
+    "cdb_caranda": "R$ 0,00",
+    "caixinha_poupanca": "R$ 0,00"
+  },
+  "emprestimos": [
+    {
+      "valor_contratado": "R$ 8.000,00",
+      "taxa": "4,29% ao mês",
+      "parcelas": "24",
+      "parcelas_pagas": "9",
+      "valor_parcela": "R$ 563,12",
+      "proximo_vencimento": "15/12/2026"
+    }
+  ]
+}

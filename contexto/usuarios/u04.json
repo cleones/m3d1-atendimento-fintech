@@ -1,0 +1,24 @@
+{
+  "id": "u04",
+  "nome": "Antônio Ferreira",
+  "cpf_final": "***.***.***-58",
+  "idade": 78,
+  "conta": {
+    "status": "ativa",
+    "saldo": "R$ 6.940,32",
+    "chave_pix": "celular",
+    "beneficio": "aposentadoria creditada todo dia 5"
+  },
+  "cartao": {
+    "status": "ativo",
+    "limite_total": "R$ 1.000,00",
+    "limite_disponivel": "R$ 1.000,00",
+    "fatura_atual": "R$ 0,00",
+    "vencimento": 15
+  },
+  "investimentos": {
+    "cdb_caranda": "R$ 20.000,00",
+    "caixinha_poupanca": "R$ 2.000,00"
+  },
+  "emprestimos": []
+}

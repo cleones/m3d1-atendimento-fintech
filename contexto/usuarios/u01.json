@@ -1,0 +1,23 @@
+{
+  "id": "u01",
+  "nome": "Mariana Duarte",
+  "cpf_final": "***.***.***-41",
+  "idade": 34,
+  "conta": {
+    "status": "ativa",
+    "saldo": "R$ 3.420,18",
+    "chave_pix": "e-mail cadastrado"
+  },
+  "cartao": {
+    "status": "ativo",
+    "limite_total": "R$ 4.000,00",
+    "limite_disponivel": "R$ 2.315,60",
+    "fatura_atual": "R$ 1.684,40",
+    "vencimento": 10
+  },
+  "investimentos": {
+    "cdb_caranda": "R$ 5.000,00",
+    "caixinha_poupanca": "R$ 0,00"
+  },
+  "emprestimos": []
+}

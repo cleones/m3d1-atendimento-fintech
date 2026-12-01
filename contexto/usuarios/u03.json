@@ -1,0 +1,24 @@
+{
+  "id": "u03",
+  "nome": "Camila Nogueira",
+  "cpf_final": "***.***.***-93",
+  "idade": 27,
+  "conta": {
+    "status": "ativa",
+    "saldo": "R$ 1.250,00",
+    "chave_pix": "CPF"
+  },
+  "cartao": {
+    "status": "bloqueado preventivamente",
+    "motivo_bloqueio": "3 tentativas de senha incorretas",
+    "limite_total": "R$ 1.500,00",
+    "limite_disponivel": "R$ 1.500,00",
+    "fatura_atual": "R$ 0,00",
+    "vencimento": 20
+  },
+  "investimentos": {
+    "cdb_caranda": "R$ 300,00",
+    "caixinha_poupanca": "R$ 150,00"
+  },
+  "emprestimos": []
+}

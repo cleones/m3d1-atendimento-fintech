@@ -1,0 +1,14 @@
+{
+  "nome": "Carandá Digital",
+  "aviso": "Empresa fictícia, criada para este estudo. Taxas e produtos inventados.",
+  "produtos": {
+    "conta_digital": { "mensalidade": "R$ 0,00", "pix": "ilimitado e gratuito", "ted": "R$ 0,00 até 5 por mês; depois R$ 4,90 cada", "saque_24h": "2 gratuitos por mês; depois R$ 6,50 cada" },
+    "cartao_credito": { "anuidade": "R$ 0,00", "juros_rotativo": "12,9% ao mês", "juros_parcelamento_fatura": "8,9% ao mês", "vencimentos_disponiveis": [5, 10, 15, 20, 25] },
+    "emprestimo_pessoal": { "taxa": "de 3,49% a 6,99% ao mês, conforme análise de crédito", "prazo": "de 6 a 36 meses", "valor": "de R$ 500 a R$ 30.000" },
+    "cdb_caranda": { "rendimento": "100% do CDI", "liquidez": "diária", "aplicacao_minima": "R$ 1,00", "garantia": "FGC até R$ 250 mil por CPF" },
+    "caixinha_poupanca": { "rendimento": "regra da poupança", "liquidez": "diária" }
+  },
+  "canais": { "app": "Carandá Digital (iOS e Android)", "chat": "este assistente", "telefone_humano": "0800 000 0000 (fictício)", "email": "atendimento@caranda.exemplo" },
+  "horarioHumano": "segunda a sábado, das 8h às 20h; fraude e bloqueio de cartão: 24 horas",
+  "prazos": { "contestacao_compra": "resposta em até 10 dias úteis", "estorno_aprovado": "até 2 faturas", "portabilidade_salario": "até 10 dias úteis" }
+}
