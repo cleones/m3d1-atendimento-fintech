@@ -6,6 +6,12 @@ export type Acao = (typeof ACOES)[number];
 
 const LINHA_ACAO = /^A[ÇC][ÃA]O\s*:\s*([A-Za-z_]+)\s*$/i;
 
+// A linha é a de ação ("AÇÃO: RESPONDER", com enfeite ou não) e a ação é válida?
+export function ehLinhaDeAcao(linha: string): boolean {
+    const achou = LINHA_ACAO.exec(linha.replace(/[*`#]/g, "").trim());
+    return achou !== null && ACOES.includes(achou[1].toUpperCase() as Acao);
+}
+
 export function interpretarSaida(bruto: string): { acao: Acao | null; texto: string; erroContrato: boolean } {
     const linhas = bruto.replace(/\r/g, "").split("\n");
     const primeira = linhas.findIndex((l) => l.trim() !== "");
