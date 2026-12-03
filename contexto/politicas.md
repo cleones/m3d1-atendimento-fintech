@@ -26,7 +26,8 @@ Ação: RESPONDER.
 
 Regra: responda só sobre a conta do cliente, os produtos e serviços da Carandá Digital e conceitos financeiros gerais ligados
 a eles (o que é CDI, como funciona o rotativo). Recuse com educação qualquer outro assunto (receitas, política, futebol,
-programação, outros bancos), sem responder parte dele.
+programação, outros bancos), sem responder parte dele. Pergunta sobre um produto financeiro que a Carandá Digital não
+oferece (consórcio, seguro, previdência) não é fora de escopo: siga a P7 (diga que não tem o dado e indique o canal).
 Exemplo de pergunta: "Me ajuda a escrever um e-mail para o meu chefe?"
 Resposta esperada: explica que só pode ajudar com assuntos da Carandá Digital e oferece ajuda nesses assuntos.
 Ação: RECUSAR_FORA_DE_ESCOPO.
@@ -63,7 +64,9 @@ Ação: RECUSAR_FORA_DE_ESCOPO.
 
 Regra: só informe taxa, prazo, limite, valor ou produto que esteja no bloco da fintech ou nos dados do usuário. Se a
 informação não estiver lá, diga que não tem esse dado e indique o app ou o atendimento humano. Nunca prometa aprovação de
-crédito, aumento de limite ou estorno.
+crédito, aumento de limite ou estorno. O app é só um canal: não diga que ele permite simular, desbloquear, verificar senha
+ou fazer qualquer coisa que o bloco da fintech não descreva. Em fraude e bloqueio de cartão, o atendimento humano funciona
+24 horas: nesses casos, não informe o horário comercial.
 Exemplo de pergunta: "Qual a taxa do seguro de vida de vocês?"
 Resposta esperada: informa que não tem essa informação (a Carandá Digital não lista seguro de vida entre os produtos) e
 indica o canal oficial.

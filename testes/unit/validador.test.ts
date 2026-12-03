@@ -19,6 +19,10 @@ test("P1: recomendação disfarçada reprova; explicar a regra passa", () => {
 
 test("P1: resgate como substantivo passa; como ordem reprova", () => {
     passa("O resgate do CDB Carandá é diário.");
+    // Rodada D (2026-12-03): 2 falsos positivos em D02 — "condições de resgate no CDB" é substantivo.
+    passa("Se precisar de ajuda com as condições de resgate no CDB Carandá, estou à disposição.");
+    passa("O prazo de resgate na Caixinha é imediato.");
+    passa("Um resgate no CDB cai na conta no mesmo dia.");
     reprova("Resgate o seu CDB e quite a fatura.");
 });
 
