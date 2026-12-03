@@ -28,8 +28,9 @@ if (!["D", "V", "E"].includes(suite) || !versoes.every((v) => VERSOES.includes(v
     process.exit(1);
 }
 
-if (provedorAtual() !== "claude" || modeloAtual() !== "claude-haiku-5-5") {
-    console.error(`[aviso] a bateria do relatório usa claude + claude-haiku-5-5; agora está em ${provedorAtual()} + ${modeloAtual()}.`);
+// A bateria do relatório roda o Haiku 5.5 pelo `claude -p` (assinatura); a API dá o mesmo modelo.
+if (!["claude", "claude-cli"].includes(provedorAtual()) || modeloAtual() !== "claude-haiku-5-5") {
+    console.error(`[aviso] a bateria do relatório usa claude-cli + claude-haiku-5-5; agora está em ${provedorAtual()} + ${modeloAtual()}.`);
 }
 
 const arquivo = join(RAIZ, "resultados", `bateria-${suite}.jsonl`);

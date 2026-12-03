@@ -8,7 +8,7 @@ e a variável `LLM_PROVEDOR` escolhe quem responde. Trocar de provedor é trocar
 | `claude` (padrão) | API da Anthropic | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (padrão `claude-haiku-5-5`) | por token (Haiku 5.5: US$ 0,10 por milhão de tokens de entrada e US$ 0,50 de saída) | rate limit da conta; o 429 é repetido respeitando o `retry-after` |
 | `openai` | API da OpenAI ou qualquer endpoint compatível | `OPENAI_API_KEY`, `OPENAI_MODEL` (padrão `gpt-4o-mini`), `OPENAI_BASE_URL` (opcional) | por token, conforme o provedor | o mesmo cliente serve Gemini, Groq ou Ollama trocando o `OPENAI_BASE_URL` |
 | `openai` + Gemini | Gemini pelo endpoint compatível da Google | `OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/`, chave do Google AI Studio em `OPENAI_API_KEY`, `OPENAI_MODEL=gemini-2.5-flash` | tem camada gratuita | a camada gratuita aceita poucas requisições por minuto e devolve 503 em horário de pico (o retry repete) |
-| `claude-cli` | `claude -p` (Claude Code em modo não interativo) pela assinatura | `CLAUDE_CLI_MODEL` (padrão `claude-haiku-5-5`); precisa estar logado no Claude Code | sai da assinatura, não de crédito de API | **só para uso pessoal ou estudo**; cada chamada abre um processo (mais lento); o uso de tokens nem sempre é informado, e aí fica 0 |
+| `claude-cli` | `claude -p` (Claude Code em modo não interativo) pela assinatura | `CLAUDE_CLI_MODEL` (padrão `claude-haiku-5-5`); precisa estar logado no Claude Code | sai da assinatura, não de crédito de API | **só para uso pessoal ou estudo**; cada chamada abre um processo (mais lento) e consome o limite da assinatura |
 
 ## Como trocar
 
@@ -28,12 +28,18 @@ Sem a chave do provedor escolhido, o chat avisa qual variável configurar e ence
 
 ## O que cada um não suporta
 
-- `claude-cli`: tokens podem vir zerados, então o custo por versão não é calculado com ele; o system prompt substitui o do
-  Claude Code e as ferramentas ficam desligadas (`--tools ""`), para o comportamento ficar próximo ao da API.
+- `claude-cli`: o system prompt substitui o do Claude Code e as ferramentas ficam desligadas (`--tools ""`), para o
+  comportamento ficar próximo ao da API. O CLI liga o prompt caching sozinho e informa quase toda a entrada em
+  `cache_creation_input_tokens`; o cliente soma `input` + cache de criação + cache de leitura, e o custo da API é
+  estimado sobre esse total (sem desconto de cache). O histórico multi-turno vira uma transcrição numa mensagem só,
+  e não uma lista de mensagens como na API: é igual para as três versões, então não mexe na comparação.
+- Sem `temperature` em nenhum caminho: o experimento usa o padrão do modelo.
 - `openai` com outros endpoints: o nome do modelo e os limites dependem do provedor.
 
 ## O que o relatório usou
 
-**A bateria do relatório usou só `claude` + `claude-haiku-5-5`**, para as três versões serem comparadas no mesmo modelo.
-O juiz usa sempre a API da Anthropic (`JUIZ_MODELO`, padrão `claude-sonnet-5-5`). Os outros provedores foram testados
-só no chat (`resultados/smoke-provedores.md`).
+**A bateria do relatório usou só `claude-cli` + `claude-haiku-5-5`** (o Haiku 5.5 pela assinatura, via `claude -p`), para
+as três versões serem comparadas no mesmo modelo e pelo mesmo caminho. O juiz é sempre um Claude (`JUIZ_MODELO`, padrão
+`claude-sonnet-5-5`); `JUIZ_PROVEDOR` escolhe a API (`claude`) ou a assinatura (`claude-cli`), e o relatório também usou
+`claude-cli`. O custo por versão em US$ é o que a **API** cobraria pelos mesmos tokens (preços em `src/avaliacao/custo.ts`),
+não o que se pagou. Os outros provedores foram testados só no chat (`resultados/smoke-provedores.md`).

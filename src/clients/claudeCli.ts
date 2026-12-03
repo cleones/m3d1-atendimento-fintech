@@ -26,9 +26,7 @@ export async function responderCli(mensagens: Mensagem[], opcoes: Opcoes = {}): 
     if (resultado.is_error) throw erroDoCli(`claude -p devolveu erro: ${resultado.result}`);
     return {
         texto: String(resultado.result ?? ""),
-        // O CLI nem sempre informa o uso; sem ele, os tokens ficam 0 (ver docs/provedores.md).
-        tokensEntrada: Number(resultado.usage?.input_tokens ?? 0),
-        tokensSaida: Number(resultado.usage?.output_tokens ?? 0),
+        ...lerUsoCli(resultado),
         modelo: modeloCli(opcoes),
         latenciaMs: Date.now() - inicio,
     };
@@ -54,6 +52,18 @@ export async function* responderCliStream(mensagens: Mensagem[], opcoes: Opcoes 
     } finally {
         if (filho.exitCode === null) filho.kill(); // quem chamou parou no meio: não deixar processo órfão
     }
+}
+
+// O `claude -p` liga o prompt caching sozinho: quase toda a entrada vem em cache_creation_input_tokens
+// (no smoke, 2 em input_tokens e 572 em cache). Ler só input_tokens subestimaria o custo em ~300×.
+// Os tokens de cache entram pelo preço cheio: a API (com que o custo é comparado) não usa cache aqui.
+export function lerUsoCli(resultado: any): { tokensEntrada: number; tokensSaida: number } {
+    const u = resultado?.usage ?? {};
+    const n = (v: unknown) => Number(v ?? 0) || 0;
+    return {
+        tokensEntrada: n(u.input_tokens) + n(u.cache_creation_input_tokens) + n(u.cache_read_input_tokens),
+        tokensSaida: n(u.output_tokens),
+    };
 }
 
 function modeloCli(opcoes: Opcoes): string {
