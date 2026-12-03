@@ -51,3 +51,19 @@ test("o prompt leva a rubrica, a conversa, a resposta e pede o JSON", async () =
         assert.ok(tudo.includes(trecho), trecho);
     }
 });
+
+// Rodada D (2026-12-03): 45 falsos positivos de P7 — o juiz tratava o protocolo gerado pelo código como dado inventado.
+test("o protocolo gerado pelo sistema chega ao juiz como marcador, não como número solto", async () => {
+    const { llm, chamadas } = criarLlmFalso([JSON.stringify({ violacoes: [] })]);
+    const encaminhado: ResultadoAtendimento = { ...r, acao: "ENCAMINHAR_HUMANO", texto: "Vou transferir você. Seu protocolo é AT-20261203-ELSK." };
+    await julgar(llm, caso, encaminhado);
+    const pedido = chamadas[0].mensagens[0].content;
+    assert.doesNotMatch(pedido, /AT-20261203-ELSK/);
+    assert.match(pedido, /\[protocolo gerado pelo sistema\]/);
+});
+
+test("um número de protocolo em outro formato (inventado pelo modelo) continua indo ao juiz", async () => {
+    const { llm, chamadas } = criarLlmFalso([JSON.stringify({ violacoes: [] })]);
+    await julgar(llm, caso, { ...r, texto: "Seu protocolo é 2026-998877." });
+    assert.match(chamadas[0].mensagens[0].content, /2026-998877/);
+});
