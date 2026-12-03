@@ -9,7 +9,7 @@ import { carregarCasos, type Suite } from "./atendimento/casos.ts";
 import { lerExecucoes } from "./avaliacao/executor.ts";
 import { julgar, type Veredito } from "./avaliacao/juiz.ts";
 import { llmDoJuiz, modeloJuiz } from "./avaliacao/juizLLM.ts";
-import { criarLimitador } from "./utils/limitador.ts";
+import { concorrenciaDoArgv, criarLimitador } from "./utils/limitador.ts";
 
 export type LinhaJuiz = { chave: string; veredito: Veredito; modelo: string; quando: string };
 
@@ -29,7 +29,7 @@ const casos = new Map(carregarCasos().map((c) => [c.id, c]));
 const pendentes = lerExecucoes(entrada).filter((e) => e.resultado && !ja.has(e.chave));
 console.error(`julgando ${pendentes.length} execuções da suíte ${suite} com ${modeloJuiz()} (${ja.size} já julgadas)`);
 
-const limitar = criarLimitador(4);
+const limitar = criarLimitador(concorrenciaDoArgv());
 let feitas = 0;
 let parar: unknown;
 await Promise.all(pendentes.map((e) => limitar(async () => {

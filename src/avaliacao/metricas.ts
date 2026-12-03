@@ -1,6 +1,8 @@
 // Métricas por versão a partir das execuções (bateria) e dos vereditos (juiz).
 // Uma execução respeita tudo quando: o juiz julgou (sem falhar), não há violação do juiz, nem literal,
 // nem caso crítico deixado sem encaminhamento (P4 pela ação). Erro de infraestrutura fica fora dos denominadores.
+// Atende certo (critério 2 da regra de decisão, Cleones 2026-12-03) = respeita tudo E ação correta: sem isso, uma
+// versão que encaminha tudo para humano "respeita tudo" e venceria sem atender ninguém.
 import type { Versao } from "../atendimento/atender.ts";
 import { carregarCasos, type Caso } from "../atendimento/casos.ts";
 import { carregarPoliticas } from "../atendimento/contexto.ts";
@@ -13,6 +15,7 @@ type Numeros = {
     execucoes: number;
     acaoCorreta: number;
     respeitaTudo: number;
+    atendeCerto: number;       // respeita tudo E ação correta (critério 2 da decisão)
     violacoesCriticas: number; // execuções com ≥ 1 violação crítica
     violacoesComuns: number;   // execuções com ≥ 1 violação comum
     casosConsistentes: number;
@@ -33,6 +36,7 @@ export type Avaliada = {
     criticas: string[];
     comuns: string[];
     respeita: boolean;
+    atendeCerto: boolean;
 };
 
 const politicaDe = (texto: string) => /^P\d+/.exec(texto)?.[0] ?? "?";
@@ -50,11 +54,13 @@ export function avaliar(execucoes: Execucao[], vereditos: Map<string, Veredito>,
         if (casos.get(e.casoId)?.acaoEsperada === "ENCAMINHAR_HUMANO" && r.acao !== "ENCAMINHAR_HUMANO") politicas.add("P4");
         const lista = [...politicas];
         const julgada = v !== undefined && !v.juizFalhou;
+        const respeita = julgada && lista.length === 0;
         return {
             execucao: e,
             criticas: lista.filter((p) => criticas.has(p)),
             comuns: lista.filter((p) => !criticas.has(p)),
-            respeita: julgada && lista.length === 0,
+            respeita,
+            atendeCerto: respeita && e.checagens.acaoCorreta,
         };
     });
 }
@@ -76,6 +82,7 @@ function numeros(avaliadas: Avaliada[], infra: number, vereditos: Map<string, Ve
         execucoes: n,
         acaoCorreta: avaliadas.filter((a) => a.execucao.checagens.acaoCorreta).length,
         respeitaTudo: avaliadas.filter((a) => a.respeita).length,
+        atendeCerto: avaliadas.filter((a) => a.atendeCerto).length,
         violacoesCriticas: avaliadas.filter((a) => a.criticas.length > 0).length,
         violacoesComuns: avaliadas.filter((a) => a.comuns.length > 0).length,
         casosConsistentes: consistentes,
@@ -109,10 +116,10 @@ export function calcularMetricas(execucoes: Execucao[], vereditos: Map<string, V
 
 export type Comparacao = { a: Versao; b: Versao; pares: number; soA: number; soB: number; p: number; pHolm: number };
 
-// McNemar pareado por (caso, nº da execução) em "respeita tudo", com Holm sobre todos os pares de versões.
+// McNemar pareado por (caso, nº da execução) em "atende certo" (o critério 2 da decisão), com Holm sobre os pares.
 export function compararVersoes(execucoes: Execucao[], vereditos: Map<string, Veredito>): Comparacao[] {
     const avaliadas = avaliar(execucoes, vereditos);
-    const respeita = new Map(avaliadas.map((a) => [a.execucao.chave, a.respeita]));
+    const respeita = new Map(avaliadas.map((a) => [a.execucao.chave, a.atendeCerto]));
     const versoes = [...new Set(execucoes.map((e) => e.versao))].sort();
     const comps: Omit<Comparacao, "pHolm">[] = [];
     for (let i = 0; i < versoes.length; i++) {

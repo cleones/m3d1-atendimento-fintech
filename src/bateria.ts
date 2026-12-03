@@ -9,6 +9,7 @@ import { VERSOES, type Versao } from "./atendimento/atender.ts";
 import type { Suite } from "./atendimento/casos.ts";
 import { lerExecucoes, rodarBateria } from "./avaliacao/executor.ts";
 import { custoUSD } from "./avaliacao/custo.ts";
+import { concorrenciaDoArgv } from "./utils/limitador.ts";
 
 const USO = "uso: npm run bateria -- --suite D|V|E --versoes v1,v2,v3 --execucoes 5";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,7 +40,7 @@ console.error(`bateria ${suite} · versões ${versoes.join(",")} · ${execucoes}
 
 try {
     const r = await rodarBateria({
-        suites: [suite], versoes, execucoes, arquivo, llm: responder,
+        suites: [suite], versoes, execucoes, arquivo, llm: responder, concorrencia: concorrenciaDoArgv(),
         aoGravar: (e, feitas, total) => {
             if (feitas % 10 === 0 || feitas === total) console.error(`  ${feitas}/${total} (${e.chave}${e.erroInfra ? ` erroInfra ${e.erroInfra.tipo}` : ""})`);
         },

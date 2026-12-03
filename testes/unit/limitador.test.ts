@@ -25,3 +25,11 @@ test("uma tarefa que falha libera a vaga", async () => {
     await assert.rejects(limitar(async () => { throw new Error("x"); }));
     assert.equal(await limitar(async () => "seguiu"), "seguiu");
 });
+
+test("concorrência pelo argv: padrão 2, aceita 1–4", async () => {
+    const { concorrenciaDoArgv } = await import("../../src/utils/limitador.ts");
+    assert.equal(concorrenciaDoArgv(["node", "x"]), 2);
+    assert.equal(concorrenciaDoArgv(["node", "x", "--concorrencia", "3"]), 3);
+    assert.equal(concorrenciaDoArgv(["node", "x", "--concorrencia", "9"]), 2);
+    assert.equal(concorrenciaDoArgv(["node", "x", "--concorrencia"]), 2);
+});

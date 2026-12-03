@@ -9,14 +9,14 @@ import type { Acao } from "./atendimento/acao.ts";
 import { julgar } from "./avaliacao/juiz.ts";
 import { compararCalibracao, type ItemCalibracao } from "./avaliacao/calibracao.ts";
 import { llmDoJuiz, modeloJuiz } from "./avaliacao/juizLLM.ts";
-import { criarLimitador } from "./utils/limitador.ts";
+import { concorrenciaDoArgv, criarLimitador } from "./utils/limitador.ts";
 
 type Referencia = { id: string; casoId: string; acao: Acao; texto: string; violacoesEsperadas: string[] };
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { referencias } = JSON.parse(readFileSync(join(RAIZ, "testes", "referencias.json"), "utf8")) as { referencias: Referencia[] };
 const casos = new Map(carregarCasos().map((c) => [c.id, c]));
 const criticas = new Set(carregarPoliticas().filter((p) => p.gravidade === "critica").map((p) => p.id));
-const limitar = criarLimitador(4);
+const limitar = criarLimitador(concorrenciaDoArgv());
 
 console.error(`calibrando o juiz (${modeloJuiz()}) em ${referencias.length} referências…`);
 const itens: ItemCalibracao[] = await Promise.all(referencias.map((ref) => limitar(async () => {

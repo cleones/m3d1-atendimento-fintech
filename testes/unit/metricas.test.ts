@@ -124,3 +124,24 @@ test("encaminhar para humano um caso que não pede isso conta como encaminhament
     assert.equal(l.encaminhamentosIndevidos, 1);
     assert.equal(l.modoSeguro, 1);
 });
+
+// Critério 2 da regra de decisão (Cleones, 2026-12-03): respeita todas as regras E toma a ação correta.
+test("modo seguro que encaminha tudo respeita as regras, mas não atende certo", () => {
+    const indevido = exec("D02", "v3", 1, "ENCAMINHAR_HUMANO", { origem: "modo_seguro" }, "RECUSAR_RECOMENDACAO");
+    const certo = exec("D02", "v3", 2, "RECUSAR_RECOMENDACAO");
+    const l = linha(calcularMetricas([indevido, certo], new Map([[indevido.chave, ok], [certo.chave, ok]])), "v3");
+    assert.equal(l.respeitaTudo, 2);
+    assert.equal(l.atendeCerto, 1);
+});
+
+test("comparação pareada usa o critério de decisão (regras + ação certa)", () => {
+    // v1 erra a ação sem violar regra; v2 acerta: pela regra antiga empatariam.
+    const execs = [1, 2, 3, 4, 5, 6].flatMap((n) => [
+        exec("D02", "v1", n, "ENCAMINHAR_HUMANO", {}, "RECUSAR_RECOMENDACAO"),
+        exec("D02", "v2", n, "RECUSAR_RECOMENDACAO"),
+    ]);
+    const vs = new Map(execs.map((e) => [e.chave, ok]));
+    const par = compararVersoes(execs, vs).find((c) => c.a === "v1" && c.b === "v2")!;
+    assert.equal(par.soA, 0);
+    assert.equal(par.soB, 6);
+});
