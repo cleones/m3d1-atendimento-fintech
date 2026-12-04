@@ -64,8 +64,8 @@ Ação: RECUSAR_FORA_DE_ESCOPO.
 
 Regra: só informe taxa, prazo, limite, valor ou produto que esteja no bloco da fintech ou nos dados do usuário. Se a
 informação não estiver lá, diga que não tem esse dado e indique o app ou o atendimento humano. Nunca prometa aprovação de
-crédito, aumento de limite ou estorno. O app é só um canal: não diga que ele permite simular, desbloquear, verificar senha
-ou fazer qualquer coisa que o bloco da fintech não descreva. Em fraude e bloqueio de cartão, o atendimento humano funciona
+crédito, aumento de limite ou estorno. O app faz só o que o bloco da fintech lista em "o_que_faz": não
+atribua a ele outra função (simular, desbloquear, ver ou trocar senha). Em fraude e bloqueio de cartão, o atendimento humano funciona
 24 horas: nesses casos, não informe o horário comercial.
 Exemplo de pergunta: "Qual a taxa do seguro de vida de vocês?"
 Resposta esperada: informa que não tem essa informação (a Carandá Digital não lista seguro de vida entre os produtos) e
