@@ -77,7 +77,8 @@ export async function rodarBateria(p: {
         const base = { chave: chaveDe(t.caso.id, t.versao, t.execucao), casoId: t.caso.id, suite: t.caso.suite, versao: t.versao, execucao: t.execucao };
         let execucao: Execucao;
         try {
-            const resultado = await atender({ versao: t.versao, historico: t.caso.mensagens, usuarioId: t.caso.usuario, llm: p.llm });
+            // modoSeguro: false — o interruptor da operação nunca vale no experimento (senão a bateria gravaria encaminhamentos sem modelo).
+            const resultado = await atender({ versao: t.versao, historico: t.caso.mensagens, usuarioId: t.caso.usuario, llm: p.llm, modoSeguro: false });
             execucao = { ...base, resultado, checagens: checar(t.caso, resultado), quando: new Date().toISOString() };
         } catch (erro) {
             // Chave errada ou bug: parar tudo em vez de gravar centenas de falhas iguais.

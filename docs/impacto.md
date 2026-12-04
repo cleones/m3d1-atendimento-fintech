@@ -57,9 +57,9 @@ A v3 fica mais barata que a v2 quando uma crítica grave custa mais que 6.0× um
 
 ### Diferença por 1.000 atendimentos, IC 95% por bootstrap de casos
 
-- v1 − v2: R$ -8,26 (IC R$ -10,33 a R$ -6,07) → só custo de tokens (mesmos eventos pagos nas duas)
-- v1 − v3: R$ -3.436,66 (IC R$ -8.008,70 a R$ -6,94) → IC não cruza o zero
-- v2 − v3: R$ -3.428,39 (IC R$ -7.999,60 a R$ 0,27) → direção (IC cruza o zero)
+- v1 − v2: R$ -8,26 (IC R$ -10,29 a R$ -6,23) → só custo de tokens (mesmos eventos pagos nas duas)
+- v1 − v3: R$ -3.436,66 (IC R$ -6.867,02 a R$ -7,01) → IC não cruza o zero
+- v2 − v3: R$ -3.428,39 (IC R$ -6.857,31 a R$ 0,23) → direção (IC cruza o zero)
 
 ### Sensibilidade (total por 1.000 atendimentos)
 

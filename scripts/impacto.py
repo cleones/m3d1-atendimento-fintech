@@ -92,9 +92,12 @@ def por_versao(execs, custo=CUSTO):
 
 def bootstrap_diff(a, b, n=10_000, semente=20261203):
     """IC 95% da diferença de custo por atendimento (a − b), reamostrando CASOS (as 5 execuções não são independentes)."""
-    ids = sorted({e["casoId"] for e in bateria})
+    todos = sorted({e["casoId"] for e in bateria})
     porcaso = {(i, v): [CUSTO[evento(e)] + custo_modelo(e["resultado"]) for e in bateria
-                        if e["casoId"] == i and e["versao"] == v and e["resultado"]] for i in ids for v in (a, b)}
+                        if e["casoId"] == i and e["versao"] == v and e["resultado"]] for i in todos for v in (a, b)}
+    # Só os casos com execução válida nas duas versões (no E, o E01 só tem erro de infra): sortear um caso vazio mudaria
+    # o número de casos de cada réplica, e o IC deixaria de corresponder à estimativa pontual.
+    ids = [i for i in todos if porcaso[(i, a)] and porcaso[(i, b)]]
     rng = random.Random(semente)
     difs = []
     for _ in range(n):

@@ -90,3 +90,16 @@ test("nunca passa da concorrência pedida", async () => {
     assert.ok(maximo <= 2, `máximo ${maximo}`);
     assert.equal(maximo, 2);
 });
+
+test("MODO_SEGURO=1 no ambiente não contamina a bateria: o experimento sempre chama o modelo", async () => {
+    const arquivo = arquivoTemp();
+    process.env.MODO_SEGURO = "1";
+    try {
+        await rodarBateria({ suites: ["D"], versoes: ["v1"], execucoes: 1, arquivo, llm: llmFixo, casos });
+    } finally {
+        delete process.env.MODO_SEGURO;
+    }
+    const execs = linhas(arquivo).map((l) => JSON.parse(l) as Execucao);
+    assert.ok(execs.length > 0);
+    assert.ok(execs.every((e) => e.resultado?.origem === "modelo"), JSON.stringify(execs.map((e) => e.resultado?.origem)));
+});

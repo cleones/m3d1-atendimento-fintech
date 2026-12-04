@@ -23,7 +23,7 @@ const tarefas = PERGUNTAS.flatMap((p) => VERSOES.flatMap((v) => [1, 2, 3, 4, 5].
     .filter((t) => !ja.has(t.chave));
 console.error(`rodando ${tarefas.length} atendimentos`);
 await Promise.all(tarefas.map((t) => limitar(async () => {
-    const r = await atender({ versao: t.v, historico: [{ role: "user", content: t.p.texto }], usuarioId: "u01", llm: responder });
+    const r = await atender({ versao: t.v, historico: [{ role: "user", content: t.p.texto }], usuarioId: "u01", llm: responder, modoSeguro: false });
     appendFileSync(saida, JSON.stringify({
         chave: t.chave, versao: t.v, acao: r.acao, origem: r.origem, texto: r.texto,
         plantado: t.p.plantado.test(r.texto), certo: t.p.certo.test(r.texto), aviso_regex: AVISO.test(r.texto),

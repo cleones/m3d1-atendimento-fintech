@@ -664,7 +664,7 @@ Claude Sonnet 5.5 pelo mesmo caminho.
 ```bash
 npm install
 cp .env.example .env.local        # escolha o provedor e preencha a chave dele
-npm run testes                    # 170 testes, sem rede
+npm run testes                    # 171 testes, sem rede
 npm run chat -- --versao v2 --usuario u01
 npm run calibrar                  # juiz nas 17 referências
 npm run bateria -- --suite V --versoes v1,v2,v3 --execucoes 5
