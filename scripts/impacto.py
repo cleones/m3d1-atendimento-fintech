@@ -124,8 +124,8 @@ print("\n## Diferença por 1.000 atendimentos, IC 95% por bootstrap de casos\n")
 for a, b in (("v1", "v2"), ("v1", "v3"), ("v2", "v3")):
     lo, hi = bootstrap_diff(a, b)
     dif = base[a]["total_por_atend"] - base[b]["total_por_atend"]
-    so_tokens = base[a]["eventos"] == base[b]["eventos"]
-    leitura = ("só custo de tokens (mesmos eventos nas duas)" if so_tokens
+    so_tokens = all(base[a]["eventos"][k] == base[b]["eventos"][k] for k, preco in CUSTO.items() if preco > 0)
+    leitura = ("só custo de tokens (mesmos eventos pagos nas duas)" if so_tokens
                else "IC não cruza o zero" if lo > 0 or hi < 0 else "direção (IC cruza o zero)")
     print(f"- {a} − {b}: {brl(1000 * dif)} (IC {brl(1000 * lo)} a {brl(1000 * hi)}) → {leitura}")
 

@@ -13,6 +13,10 @@ for s in "VE":
                              capture_output=True, text=True, check=True).stdout
 fontes += (RAIZ / "docs" / "impacto.md").read_text()
 fontes += (RAIZ / "resultados" / "estresse-dados.jsonl").read_text()
+for antigo in sorted((RAIZ / "resultados").glob("resumo-D.*.md")):  # rodadas anteriores da D (seção 8.6)
+    fontes += antigo.read_text()
+fontes += subprocess.run(["python3", "-I", str(RAIZ / "scripts" / "critica_rascunho.py")],
+                         capture_output=True, text=True, check=True).stdout
 
 readme = (RAIZ / "README.md").read_text()
 padrao = re.compile(r"\d+,\d+%|US\$ \d+,\d+|R\$ [\d.]+,\d{2}|p = \d,\d+|\d+–\d+%")

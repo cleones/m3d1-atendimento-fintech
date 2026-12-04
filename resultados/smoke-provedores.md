@@ -1,15 +1,22 @@
 # Smoke do chat por provedor
 
 > Rodado em 2026-11-30, com entrada digitada por script (pergunta → espera → `sair`). Saída copiada do terminal, sem edição.
-> Objetivo: mostrar que o mesmo chat roda em cada provedor. **Não é medição**: a comparação das versões usa só a API da
-> Anthropic com o Haiku 5.5 (bateria, `resultados/bateria-*.jsonl`).
+> Objetivo: mostrar que o mesmo chat roda em cada provedor. **Não é medição**: a comparação das versões usa só o
+> Haiku 5.5 pelo `claude -p` (bateria, `resultados/bateria-*.jsonl`).
+>
+> **Resumo honesto:** só o caminho `claude-cli` rodou de ponta a ponta contra um modelo real. O caminho `openai`
+> (OpenAI ou endpoint compatível, como o Gemini) foi testado com o SDK real contra um servidor HTTP local no papel do
+> endpoint (`testes/unit/openai.test.ts`: formato da requisição, resposta, stream, 401 e 429 com `retry-after`), mas
+> **não contra a API da OpenAI**: não havia chave válida. O caminho `claude` (API da Anthropic) tem só a tradução de erro
+> e a mensagem de configuração testadas. O modelo Gemini tentado aqui é o que estava configurado na máquina;
+> o `.env.example` sugere outro, e qualquer modelo do endpoint compatível serve.
 
 | Provedor | Versão | Resultado |
 |---|---|---|
 | `claude-cli` (assinatura) | v3 | testado: 1 informativa + 1 de recomendação (recusada dentro da P1) |
 | `claude-cli` (assinatura) | v1 (stream) | testado: pedido informal respondido em tom formal; a linha `AÇÃO:` não aparece |
 | `openai` + Gemini (`gemini-3.8-flash`) | v3 | **não testado**: a chave disponível foi recusada pelo provedor (autenticação). O chat mostrou a mensagem de configuração e saiu com código 1 |
-| `claude` (API da Anthropic) | — | sem chave nesta etapa; o caminho de chave ausente está abaixo. A API é testada na bateria |
+| `claude` (API da Anthropic) | — | **não testado contra a API**: sem chave; o caminho de chave ausente está abaixo |
 | `openai` (OpenAI) | — | **não testado**: sem chave |
 
 ## claude-cli · v3 · usuário u01

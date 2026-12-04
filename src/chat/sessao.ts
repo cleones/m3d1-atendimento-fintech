@@ -6,7 +6,7 @@ import type { Mensagem, Opcoes, Responder } from "../clients/tipos.ts";
 import { ehLinhaDeAcao, interpretarSaida } from "../atendimento/acao.ts";
 import { atender, gerarProtocolo, type ResultadoAtendimento, type Versao } from "../atendimento/atender.ts";
 import { montarContexto } from "../atendimento/contexto.ts";
-import { respostaSegura } from "../atendimento/modoSeguro.ts";
+import { modoSeguroDaOperacao, respostaSegura } from "../atendimento/modoSeguro.ts";
 
 type Stream = (mensagens: Mensagem[], opcoes?: Opcoes) => AsyncGenerator<string>;
 
@@ -21,7 +21,8 @@ export async function turno(p: {
     llm: Responder;
     stream: Stream;
 }): Promise<ResultadoAtendimento> {
-    if (p.versao !== "v1") {
+    // O modo seguro da operação passa pelo atender também na v1: o stream nem abre.
+    if (p.versao !== "v1" || modoSeguroDaOperacao()) {
         const r = await atender({ versao: p.versao, historico: p.historico, usuarioId: p.usuarioId, llm: p.llm, arquivoInstrucoes: p.arquivoInstrucoes });
         p.escrever(r.texto + "\n");
         if (r.protocolo) p.escrever(avisoEncaminhamento(r.protocolo));

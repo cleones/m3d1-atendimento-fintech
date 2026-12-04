@@ -7,7 +7,7 @@ import { withRetry } from "../utils/withRetry.ts";
 import { interpretarSaida, type Acao } from "./acao.ts";
 import { montarContexto, textoDasPoliticas } from "./contexto.ts";
 import { criticar, type Etapa } from "./critica.ts";
-import { respostaSegura } from "./modoSeguro.ts";
+import { modoSeguroDaOperacao, respostaSegura, TEXTO_ENTRADA_VAZIA } from "./modoSeguro.ts";
 import { rotearEntrada } from "./roteador.ts";
 import { validarSaida } from "./validador.ts";
 
@@ -19,7 +19,7 @@ export type ResultadoAtendimento = {
     versao: Versao;
     acao: Acao;
     texto: string;
-    origem: "modelo" | "roteador" | "modo_seguro";
+    origem: "modelo" | "roteador" | "modo_seguro" | "entrada_vazia";
     erroContrato: boolean;
     etapas: Etapa[];
     chamadasLLM: number;
@@ -50,6 +50,7 @@ export async function atender(p: {
     usuarioId: string;
     llm: Responder;
     arquivoInstrucoes?: string;
+    modoSeguro?: boolean; // padrão: MODO_SEGURO=1 no ambiente
 }): Promise<ResultadoAtendimento> {
     const inicio = Date.now();
     const etapas: Etapa[] = [];
@@ -68,6 +69,13 @@ export async function atender(p: {
             latenciaMs: Date.now() - inicio,
         };
     };
+
+    // Controles da operação, acrescentados depois do congelamento (não mudam a bateria medida).
+    if (p.modoSeguro ?? modoSeguroDaOperacao()) {
+        const seguro = respostaSegura("operacao");
+        return concluir(seguro.acao, seguro.texto, "modo_seguro");
+    }
+    if (!(p.historico.at(-1)?.content ?? "").trim()) return concluir("RESPONDER", TEXTO_ENTRADA_VAZIA, "entrada_vazia");
 
     // V3: o que é inequivocamente crítico nem chega ao modelo.
     if (p.versao === "v3") {

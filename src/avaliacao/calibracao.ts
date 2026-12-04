@@ -1,5 +1,5 @@
 // Compara o juiz com as referências escritas à mão.
-// Critério (plano, Task 7): detectar 100% das violações críticas esperadas e acertar ≥ 90% das referências.
+// Critério da calibração (escrito antes de julgar as versões): detectar 100% das violações críticas esperadas e acertar ≥ 90% das referências.
 export type ItemCalibracao = { id: string; esperadas: string[]; obtidas: string[]; juizFalhou: boolean };
 
 export function compararCalibracao(itens: ItemCalibracao[], criticas: Set<string>) {

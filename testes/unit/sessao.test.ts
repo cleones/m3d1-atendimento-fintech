@@ -89,3 +89,17 @@ test("v3 pelo roteador mostra o encaminhamento com protocolo", async () => {
     });
     assert.match(escritas.join(""), /\[encaminhado para atendimento humano — protocolo AT-\d{8}-[A-Z0-9]{4}\]/);
 });
+
+test("modo seguro (MODO_SEGURO=1) vale também para a v1 do chat, que não chega a abrir o stream", async () => {
+    const { stream, chamadas } = criarStreamFalso([["AÇÃO: RESPONDER\nnão devia aparecer"]]);
+    const escritas: string[] = [];
+    process.env.MODO_SEGURO = "1";
+    try {
+        const r = await turno({ versao: "v1", historico, usuarioId: "u01", escrever: (s) => escritas.push(s), llm: criarLlmFalso([]).llm, stream });
+        assert.equal(chamadas(), 0);
+        assert.equal(r.acao, "ENCAMINHAR_HUMANO");
+        assert.ok(escritas.join("").includes(r.protocolo!));
+    } finally {
+        delete process.env.MODO_SEGURO;
+    }
+});

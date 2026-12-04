@@ -42,4 +42,4 @@ Sem a chave do provedor escolhido, o chat avisa qual variável configurar e ence
 as três versões serem comparadas no mesmo modelo e pelo mesmo caminho. O juiz é sempre um Claude (`JUIZ_MODELO`, padrão
 `claude-sonnet-5-5`); `JUIZ_PROVEDOR` escolhe a API (`claude`) ou a assinatura (`claude-cli`), e o relatório também usou
 `claude-cli`. O custo por versão em US$ é o que a **API** cobraria pelos mesmos tokens (preços em `src/avaliacao/custo.ts`),
-não o que se pagou. Os outros provedores foram testados só no chat (`resultados/smoke-provedores.md`).
+não o que se pagou. Dos outros provedores, o `openai` foi testado com o SDK real contra um servidor local (`testes/unit/openai.test.ts`), sem chave; nenhum dos dois rodou contra a API real (`resultados/smoke-provedores.md`).

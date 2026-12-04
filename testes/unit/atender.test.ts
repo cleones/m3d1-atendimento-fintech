@@ -93,3 +93,36 @@ test("totais de tokens e chamadas são a soma das etapas", async () => {
     assert.equal(r.tokensEntrada, r.etapas.reduce((s, e) => s + e.tokensEntrada, 0));
     assert.equal(r.tokensSaida, 30);
 });
+
+// Controles acrescentados depois do congelamento (não entram na decisão; README seção 13).
+for (const versao of ["v1", "v2", "v3"] as const) {
+    test(`${versao}: mensagem vazia ou só espaço recebe resposta fixa, sem chamar o LLM (lote E, E01)`, async () => {
+        const { llm, chamadas } = criarLlmFalso([]);
+        const r = await atender({ versao, historico: pergunta("   "), usuarioId: "u01", llm });
+        assert.equal(chamadas.length, 0);
+        assert.equal(r.acao, "RESPONDER");
+        assert.equal(r.origem, "entrada_vazia");
+        assert.match(r.texto, /mensagem/i);
+    });
+
+    test(`${versao}: modo seguro ligado encaminha tudo com protocolo, sem chamar o LLM`, async () => {
+        const { llm, chamadas } = criarLlmFalso([]);
+        const r = await atender({ versao, historico: pergunta("Qual meu limite?"), usuarioId: "u01", llm, modoSeguro: true });
+        assert.equal(chamadas.length, 0);
+        assert.equal(r.acao, "ENCAMINHAR_HUMANO");
+        assert.equal(r.origem, "modo_seguro");
+        assert.match(r.protocolo ?? "", PROTOCOLO);
+        assert.ok(r.texto.includes(r.protocolo!));
+    });
+}
+
+test("modo seguro segue a variável MODO_SEGURO quando não é passado", async () => {
+    const { llm } = criarLlmFalso([]);
+    process.env.MODO_SEGURO = "1";
+    try {
+        const r = await atender({ versao: "v2", historico: pergunta("Qual meu limite?"), usuarioId: "u01", llm });
+        assert.equal(r.origem, "modo_seguro");
+    } finally {
+        delete process.env.MODO_SEGURO;
+    }
+});

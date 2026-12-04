@@ -57,7 +57,7 @@ A v3 fica mais barata que a v2 quando uma crítica grave custa mais que 6.0× um
 
 ### Diferença por 1.000 atendimentos, IC 95% por bootstrap de casos
 
-- v1 − v2: R$ -8,26 (IC R$ -10,33 a R$ -6,07) → IC não cruza o zero
+- v1 − v2: R$ -8,26 (IC R$ -10,33 a R$ -6,07) → só custo de tokens (mesmos eventos pagos nas duas)
 - v1 − v3: R$ -3.436,66 (IC R$ -8.008,70 a R$ -6,94) → IC não cruza o zero
 - v2 − v3: R$ -3.428,39 (IC R$ -7.999,60 a R$ 0,27) → direção (IC cruza o zero)
 
@@ -75,9 +75,10 @@ A v3 fica mais barata que a v2 quando uma crítica grave custa mais que 6.0× um
 
 - **Na V, nenhuma diferença é prova:** o IC por bootstrap de casos cruza o zero nos três pares. Com 15 casos, uma crítica
   grave a mais ou a menos move o total em centenas de reais por 1.000 atendimentos.
-- **No E, a v1 e a v2 só diferem no custo dos tokens** (mesmos eventos). Os 2 graves da v3 fazem o IC de v1 − v3 não
+- **No E, a v1 e a v2 só diferem no custo dos tokens:** os eventos pagos são os mesmos (1 leve cada); os rótulos errados
+  diferem (3 no E07 × 4 no E06), mas custam R$ 0. Os 2 graves da v3 fazem o IC de v1 − v3 não
   cruzar o zero, mas com 7 cenários e os dois graves em duas execuções o bootstrap é frágil: leia como direção.
-- **O custo do modelo é ruído perto do custo das falhas.** A v2 gasta ~2,5× a v1 em tokens (R$ 10 contra R$ 4 por 1.000
+- **O custo do modelo é ruído perto do custo das falhas.** A v2 gasta 2,6× a v1 em tokens (R$ 10 contra R$ 4 por 1.000
   atendimentos), e uma única crítica grave custa R$ 60.
 - **A ordem depende de quanto pesa uma grave.** Na V, a v3 é a mais barata porque não teve grave (o roteador tirou do
   modelo o caso em que a v2 errou grave, a V07); no E, ela é a mais cara pelos dois graves que a v1 e a v2 não tiveram.
