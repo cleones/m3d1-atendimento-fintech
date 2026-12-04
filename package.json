@@ -12,7 +12,8 @@
     "calibrar": "node --env-file-if-exists=.env.local src/calibrar.ts",
     "resumo": "node --env-file-if-exists=.env.local src/resumo.ts",
     "testes": "node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\"",
-    "test": "node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\""
+    "test": "node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\"",
+    "medir-critica": "node --env-file-if-exists=.env.local src/medirCritica.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
